@@ -1,0 +1,26 @@
+/* HaCasa theme
+   name:    Forest Glow
+   author:  Damian
+   version: 1
+   base:    nova
+*/
+:host {
+  --hc-surface: rgba(12,22,16,.45);
+  --hc-accent-color: #8fbf7a;
+  --hc-on-accent-color: #1d1d1f;
+  --hc-accent-soft-color: color-mix(in srgb, #8fbf7a 38%, transparent);
+  --hc-lit-color: #8fbf7a;
+  --hc-lit-tinted: #8fbf7a;
+  --hc-lit-ink-rgb: 29,29,31;
+  --hc-lit-icof: brightness(.1);
+  --hc-blur: 20px;
+}
+
+/* lights that are on get a soft green glow */
+[part~="card"][part~="light"][part~="on"] {
+  box-shadow: 0 0 0 1px var(--hc-accent), 0 10px 34px -8px var(--hc-accent);
+}
+
+[part~="greeting"] {
+  letter-spacing: -1px;
+}

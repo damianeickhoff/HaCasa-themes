@@ -1,0 +1,19 @@
+/* HaCasa theme
+   name:    Ember
+   author:  Damian
+   version: 1
+   base:    nova
+*/
+:host {
+  --hc-surface: rgba(24,14,10,.5);
+  --hc-accent-color: #f2894b;
+  --hc-on-accent-color: #1d1d1f;
+  --hc-accent-soft-color: color-mix(in srgb, #f2894b 38%, transparent);
+  --hc-lit-color: #e8592a;
+  --hc-lit-tinted: #e8592a;
+  --hc-lit-ink-rgb: 255,255,255;
+  --hc-radius: 14px;
+  --hc-radius-sm: 10px;
+  --hc-blur: 22px;
+  --hc-gap: 8px;
+}

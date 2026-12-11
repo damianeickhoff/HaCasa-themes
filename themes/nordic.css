@@ -1,0 +1,19 @@
+/* HaCasa theme
+   name:    Nordic
+   author:  Damian
+   version: 1
+   base:    nova-light
+*/
+:host {
+  --hc-accent-color: #4f6d8a;
+  --hc-on-accent-color: #ffffff;
+  --hc-accent-soft-color: color-mix(in srgb, #4f6d8a 30%, transparent);
+  --hc-lit-color: #c4d5e6;
+  --hc-lit-tinted: #c4d5e6;
+  --hc-lit-ink-rgb: 29,29,31;
+  --hc-lit-icof: brightness(.1);
+  --hc-radius: 18px;
+  --hc-radius-sm: 13px;
+  --hc-gap: 10px;
+  --hc-shadow-k: 0;
+}
