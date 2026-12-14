@@ -1,0 +1,86 @@
+/* HaCasa theme
+   name:    Frosted
+   author:  coasting24
+   version: 1
+   base:    nova
+*/
+:host {
+  --hc-accent-color: #63b2ff;
+  --hc-on-accent-color: #000000;
+  --hc-accent-soft-color: color-mix(in srgb, #63b2ff 26%, transparent);
+  --hc-warn: #e0af3b;
+  --hc-ok: #4db956;
+  --hc-alert: #ff6251;
+  --hc-open: #53d5fd;
+  --hc-surface: rgba(255,255,255,.05);
+  --hc-lit: rgba(255,255,255,.16);
+  --hc-lit-tinted: rgba(255,255,255,.16);
+  --hc-pill-surface: rgba(255,255,255,.07);
+  --hc-popup-surface: rgba(24,24,24,.62);
+  --hc-popup-blur: 30px;
+  --hc-radius: 22px;
+  --hc-radius-sm: 16px;
+  --hc-card-radius: 26px;
+  --hc-popup-radius: 26px;
+  --hc-button-radius: 14px;
+  --hc-blur: 23px;
+  --hc-gap: 12px;
+  --hc-card-border-width: 1px;
+  --hc-card-border-color: rgba(38,38,38,.6);
+  --hc-pill-border-width: 1px;
+  --hc-pill-border-color: rgba(38,38,38,.6);
+}
+
+/* the glass edge: a hairline lit from the top right, a soft glow falling from the top, a drop shadow to the lower left */
+[part~="card"] {
+  box-shadow:
+    inset -1px 1px 0 rgba(255,255,255,0.1),
+    inset 1px -1px 0 rgba(255,255,255,0.1),
+    inset 0 28px 36px -16px rgba(255,255,255,0.1),
+    -8px 7px 30px -16px rgba(0,0,0,0.34);
+}
+[part~="pill"], [part~="popup"], [part~="menu"], [part~="toast"], [part~="tab-bar"] {
+  box-shadow:
+    inset -1px 1px 0 rgba(255,255,255,0.1),
+    inset 1px -1px 0 rgba(255,255,255,0.1),
+    inset 0 14px 18px -10px rgba(255,255,255,0.08),
+    -8px 7px 30px -16px rgba(0,0,0,0.34);
+}
+
+/* what is on: brighter glass */
+[part~="pill"][part~="on"] { background: rgba(255,255,255,.2); }
+
+/* ---------- light: follows Settings > Appearance > Colour mode ---------- */
+:host(.nlight) {
+  --hc-accent-color: #006999;
+  --hc-on-accent-color: #ffffff;
+  --hc-accent-soft-color: color-mix(in srgb, #006999 26%, transparent);
+  --hc-warn: #8b6100;
+  --hc-ok: #107823;
+  --hc-alert: #d8402f;
+  --hc-open: #0080a8;
+  --hc-surface: rgba(255,255,255,.14);
+  --hc-lit: rgba(255,255,255,.55);
+  --hc-lit-tinted: rgba(255,255,255,.45);
+  --hc-pill-surface: rgba(255,255,255,.2);
+  --hc-popup-surface: rgba(232,232,234,.66);
+  --hc-ink-rgb: 0,0,0;
+  --hc-card-border-color: rgba(218,218,218,.6);
+  --hc-pill-border-color: rgba(218,218,218,.6);
+}
+:host(.nlight) [part~="card"] {
+  box-shadow:
+    inset -1px 1px 0 rgba(255,255,255,0.33),
+    inset 1px -1px 0 rgba(255,255,255,0.33),
+    inset 0 28px 36px -16px rgba(255,255,255,0.51),
+    -8px 7px 30px -16px rgba(0,0,0,0.34);
+}
+:host(.nlight) [part~="pill"], :host(.nlight) [part~="popup"], :host(.nlight) [part~="menu"], :host(.nlight) [part~="toast"], :host(.nlight) [part~="tab-bar"] {
+  box-shadow:
+    inset -1px 1px 0 rgba(255,255,255,0.33),
+    inset 1px -1px 0 rgba(255,255,255,0.33),
+    inset 0 14px 18px -10px rgba(255,255,255,0.4),
+    -8px 7px 30px -16px rgba(0,0,0,0.34);
+}
+:host(.nlight) [part~="pill"][part~="on"] { background: rgba(255,255,255,.5); }
+:host(.nlight) [part~="card"][part~="security"] [part~="card-state"] { color: var(--hc-ink-2); }
