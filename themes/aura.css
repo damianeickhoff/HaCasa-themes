@@ -1,0 +1,116 @@
+/* HaCasa theme
+   name:    Aura
+   author:  coasting24
+   version: 1
+   base:    nova
+*/
+:host {
+  --hc-accent-color: #ffb066;
+  --hc-on-accent-color: #1c1206;
+  --hc-accent-soft-color: color-mix(in srgb, #ffb066 34%, transparent);
+  --hc-heat: #ff7a3c;
+  --hc-cool: #4aa8ff;
+  --hc-surface: rgba(23,25,29,.88);
+  --hc-lit: rgba(23,25,29,.88);
+  --hc-lit-tinted: rgba(23,25,29,.88);
+  --hc-pill-surface: rgba(18,19,23,.6);
+  --hc-popup-surface: rgba(18,19,23,.86);
+  --hc-popup-blur: 34px;
+  --hc-radius: 24px;
+  --hc-radius-sm: 16px;
+  --hc-card-radius: 30px;
+  --hc-popup-radius: 30px;
+  --hc-button-radius: 999px;
+  --hc-blur: 20px;
+  --hc-gap: 12px;
+  --hc-card-border-width: 1px;
+  --hc-card-border-color: rgba(255,255,255,.16);
+  --hc-pill-border-width: 1px;
+  --hc-pill-border-color: rgba(255,255,255,.14);
+  /* the dark the light shines into, and the rim of the glass */
+  --aura-deep: #07080b;
+  --aura-rim: rgba(236,232,246,.13);
+  --aura-k1: 44%; --aura-k2: 60%; --aura-k3: 84%;   /* how strong the colour is at the top, in the middle and at the bottom */
+  --aura-off: linear-gradient(145deg, #2a2d33, #17191d 45%, #121317);
+}
+
+/* every card: a colour of its own (a lamp brings the colour of its light) and the glass rim */
+[part~="card"] {
+  --aura: rgb(var(--bulb, 255,176,102));
+  --aura-1: color-mix(in oklab, var(--aura) var(--aura-k1), var(--aura-deep));
+  --aura-2: color-mix(in oklab, var(--aura) var(--aura-k2), var(--aura-deep));
+  --aura-3: color-mix(in oklab, var(--aura) var(--aura-k3), var(--aura-deep));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 0 20px 5px var(--aura-rim),
+    0 14px 34px -14px rgba(0,0,0,.5);
+}
+[part~="card"][part~="climate"] { --aura: #ff9a4d; }
+[part~="card"][part~="cover"], [part~="card"][part~="cooling"] { --aura: #5cb0ff; }
+[part~="card"][part~="heating"] { --aura: #ff7a3c; }
+
+/* off: switched-off glass */
+[part~="card"]:not([part~="on"]:not([part~="people"]), [part~="heating"], [part~="cooling"], [part~="media"], [part~="camera"], [part~="weather"], [part~="unavailable"]) {
+  background: var(--aura-off);
+}
+
+/* on: the colour glows up from below */
+[part~="card"]:is([part~="on"], [part~="heating"], [part~="cooling"]):not([part~="media"], [part~="camera"], [part~="weather"], [part~="people"]) {
+  --hc-ink-2: rgba(var(--hc-ink-rgb), .95);
+  --hc-ink-3: rgba(var(--hc-ink-rgb), .86);
+  background:
+    radial-gradient(ellipse 120% 95% at 50% 112%, var(--aura-3) 0%, var(--aura-2) 34%, transparent 76%),
+    color-mix(in oklab, var(--aura) 30%, var(--aura-deep));
+  text-shadow: 0 1px 10px rgba(0,0,0,.3);
+}
+/* with a dimmer: the glow stands as high as the value */
+[part~="card"][part~="light"][part~="on"]:has(> [style*="--v:"]) {
+  background: color-mix(in oklab, var(--aura) 24%, var(--aura-deep));
+}
+[part~="card"][part~="light"][part~="on"] > [style*="--v:"] { overflow: visible; }
+[part~="card"][part~="light"][part~="on"] > [style*="--v:"]::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: calc(-1.2 * var(--card-w)); right: -60px; bottom: -44px;
+  height: calc(var(--v) * 1.25 + 44px);
+  background: linear-gradient(0deg, var(--aura-3) 0%, var(--aura-2) 45%, var(--aura-1) 100%);
+  filter: blur(18px);
+  transition: height .35s ease;
+}
+/* on a glowing card the chosen button is white, not a second colour */
+[part~="card"][part~="light"][part~="on"] { --hc-accent-color: #ffffff; --hc-on-accent-color: #1c1206; }
+
+/* the symbol glows in the same colour */
+[part~="card"]:is([part~="on"], [part~="heating"], [part~="cooling"]) [part~="card-icon"] {
+  filter: drop-shadow(0 0 9px var(--aura-3));
+}
+[part~="pill"], [part~="popup"], [part~="menu"], [part~="toast"], [part~="tab-bar"] {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), inset 0 0 16px 2px var(--aura-rim), 0 12px 30px -16px rgba(0,0,0,.5);
+}
+
+/* ---------- light: milky glass, the colour glows through it like light through paper ---------- */
+:host(.nlight) {
+  --hc-accent-color: #b85c0c;
+  --hc-on-accent-color: #ffffff;
+  --hc-accent-soft-color: color-mix(in srgb, #ff9c45 36%, transparent);
+  --hc-surface: rgba(243,241,241,.88);
+  --hc-lit: rgba(243,241,241,.88);
+  --hc-lit-tinted: rgba(243,241,241,.88);
+  --hc-pill-surface: rgba(247,245,242,.62);
+  --hc-popup-surface: rgba(245,243,241,.86);
+  --hc-warn: #8b6100;
+  --hc-ok: #107823;
+  --hc-alert: #d8402f;
+  --hc-open: #0080a8;
+  --hc-ink-rgb: 29,26,34;
+  --hc-card-border-color: rgba(255,255,255,.75);
+  --hc-pill-border-color: rgba(255,255,255,.6);
+  --aura-deep: #f7f5f2;
+  --aura-rim: rgba(255,255,255,.55);
+  --aura-k1: 46%; --aura-k2: 74%; --aura-k3: 96%;
+  --aura-off: linear-gradient(145deg, #ffffff, #eeedf0 50%, #e3e1e6);
+}
+:host(.nlight) [part~="card"] { box-shadow: inset 0 1px 0 #fff, inset 0 0 20px 5px var(--aura-rim), 0 14px 34px -16px rgba(40,30,50,.4); }
+:host(.nlight) [part~="card"]:is([part~="on"], [part~="heating"], [part~="cooling"]) { text-shadow: 0 1px 8px rgba(255,255,255,.45); }
+:host(.nlight) [part~="card"][part~="light"][part~="on"] { --hc-accent-color: #1d1a22; --hc-on-accent-color: #ffffff; }
+:host(.nlight) [part~="card"][part~="media"]::before { background: rgba(247,245,242,.66); }
+:host(.nlight) [part~="card"][part~="security"] [part~="card-state"] { color: var(--hc-ink-2); }
